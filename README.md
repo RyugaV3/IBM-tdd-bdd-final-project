@@ -1,49 +1,98 @@
-# TDD / BDD Final Project Template
+# Product Catalog Microservice — TDD & BDD
 
-This repository contains the template to be used for the Final Project for the Coursera course **Introduction to TDD/BDD**.
+A final coursework project from the **Introduction to Test and Behavior Driven Development** course, part of the **IBM DevOps and Software Engineering Professional Certificate** on Coursera.
 
-## Usage
+## Project Overview
 
-This repository is to be used as a template to create your own repository in your own GitHub account. No need to Fork it as it has been set up as a Template. This will avoid confusion when making Pull Requests in the future.
+A product catalog microservice for an e-commerce application built using Python and Flask.
 
-From the GitHub **Code** page, press the green **Use this template** button to create your own repository from this template. 
+Building upon the supplied database model, product creation endpoint and administrative interface, the assignment involved implementing the remaining REST API operations and applying Test Driven Development (TDD) and Behavior Driven Development (BDD) practices.
 
-Name your repo: `tdd-bdd-final-project`.
+## Technical Highlights
 
-## Setup
+- REST API supporting product CRUD operations.
+- Product filtering by name, category and availability.
+- Database model and API endpoint testing.
+- Automated test data generation using Factory Boy.
+- BDD scenarios using Gherkin, Behave and Selenium.
+- Automated background data loading.
+- Code coverage measurement and static code analysis.
+- PostgreSQL database running in Docker.
 
-After entering the lab environment you will need to run the `setup.sh` script in the `./bin` folder to install the prerequisite software.
+## Technologies
 
-```bash
-bash bin/setup.sh
-```
+- Python & Flask
+- SQLAlchemy & PostgreSQL
+- Docker
+- Nose & Coverage.py
+- Factory Boy
+- Behave & Selenium
+- PyLint & Flake8
 
-Then you must exit the shell and start a new one for the Python virtual environment to be activated.
+## API Endpoints
 
-```bash
-exit
-```
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Service health check |
+| POST | `/products` | Create a product |
+| GET | `/products` | List and filter products |
+| GET | `/products/<id>` | Retrieve a product |
+| PUT | `/products/<id>` | Update a product |
+| DELETE | `/products/<id>` | Delete a product |
 
-## Tasks
+## Testing
 
-In this project you will use good Test Driven Development (TDD) and Behavior Driven Development (BDD) techniques to write TDD test cases, BDD scenarios, and code, updating the following files:
+### Test Driven Development (TDD)
 
-```bash
-tests/test_models.py
-tests/test_routes.py
-service/routes.py
-features/products.feature
-features/steps/load_steps.py
-```
+Model and REST API tests cover product CRUD operations, filtering and error handling.
 
-You will be given partial implementations in each of these files to get you started. Use those implementations as examples of the code you should write.
+A code coverage milestone of **95%** is documented in the repository's commit history.
+
+### Behavior Driven Development (BDD)
+
+Nine scenarios covering:
+
+- Service availability
+- Product creation, retrieval, update and deletion
+- Listing all products
+- Searching by name, category and availability
+
+## Key Project Files
+
+| File | Purpose |
+|---|---|
+| [factories.py](./tests/factories.py) | Automated test data generation |
+| [test_models.py](./tests/test_models.py) | Database model tests |
+| [test_routes.py](./tests/test_routes.py) | REST API tests |
+| [routes.py](./service/routes.py) | REST API implementation |
+| [products.feature](./features/products.feature) | BDD scenarios |
+| [load_steps.py](./features/steps/load_steps.py) | Background data loading |
+| [web_steps.py](./features/steps/web_steps.py) | Selenium step definitions |
+
+## Development Environment
+
+The project was developed and tested within the IBM Skills Network lab environment using the supplied development configuration and setup scripts.
+
+| Command | Purpose |
+|---|---|
+| `bash bin/setup.sh` | Configure the original lab environment |
+| `make tests` | Run tests and measure code coverage |
+| `make lint` | Perform static code analysis |
+| `make run` | Start the application |
+| `behave` | Execute BDD scenarios |
+
+The supplied configuration is intended for educational development. Tests should only be executed against a dedicated test database.
+
+## Acknowledgements & Credits
+
+- **[IBM](https://www.ibm.com/) & IBM Skills Network** — Original project concept, curriculum, starter code, database model and administrative interface.
+- **John J. Rofrano** — Original project author.
+- **[Coursera](https://www.coursera.org/)** — Educational platform and course delivery.
 
 ## License
 
-Licensed under the Apache License. See [LICENSE](/LICENSE)
+Licensed under the [Apache License 2.0](./LICENSE), as provided by the original repository.
 
-## Author
+---
 
-John Rofrano, Senior Technical Staff Member, DevOps Champion, @ IBM Research
-
-## <h3 align="center"> © IBM Corporation 2023. All rights reserved. <h3/>
+Assignment completed by [Joshua Chong](https://github.com/RyugaV3).
